@@ -160,7 +160,7 @@ window.SITE = {
     items: [
       { n: "06", cap: { en: "Sites built and live today", ar: "موقع اتعمل ونزل وشغّال" } },
       { n: "01", cap: { en: "Paying client — built and delivered in six hours", ar: "عميل دفع — اتعمل واتسلّم في ٦ ساعات" } },
-      { n: "68", cap: { en: "Dishes on the biggest menu I built", ar: "صنف في أكبر منيو عملته" } }
+      { n: "80", cap: { en: "Dishes on the Am Essa menu — the biggest one I have built", ar: "صنف في منيو عم عيسى — أكبر منيو عملته" } }
     ]
   },
 
