@@ -161,7 +161,7 @@ h1,h2,h3,p{margin:0}
   .nav__links{display:flex}
   .hero{padding-top:calc(104px + env(safe-area-inset-top))}
   .hero__name{
-    font-size:clamp(110px,12.4vw,200px);
+    font-size:17vw;
     display:flex;flex-wrap:wrap;gap:0 .06em;align-items:baseline;
   }
   .hero__name .line{display:inline-block;padding-bottom:.02em;margin-bottom:0}
