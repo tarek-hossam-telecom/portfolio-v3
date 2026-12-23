@@ -61,7 +61,29 @@
       <span class="hero__scroll" data-i18n="hero.scroll">Scroll</span>
     </div>
   </section>
+
+  <section class="work" id="work">
+    <header class="sec-head">
+      <p class="sec-eyebrow"><span class="rule" aria-hidden="true"></span><span data-i18n="work.eyebrow">01 — Selected work</span></p>
+      <h2 class="sec-title"><span data-i18n="work.title">Built, shipped,</span> <em data-i18n="work.titleEm">live.</em></h2>
+    </header>
+    <div class="rail" id="workRail"></div>
+    <p class="rail-hint"><span data-i18n="work.hint">Drag the row sideways</span></p>
+  </section>
 </main>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet__scrim" data-close></div>
+  <article class="sheet__panel" role="dialog" aria-modal="true">
+    <button class="sheet__x" data-close aria-label="Close">&times;</button>
+    <span class="sheet__n"></span>
+    <h3 class="sheet__name"></h3>
+    <p class="sheet__meta"></p>
+    <p class="sheet__blurb"></p>
+    <ul class="sheet__tags"></ul>
+    <a class="sheet__link" target="_blank" rel="noopener"></a>
+  </article>
+</div>
 
 <script src="content.js"></script>
 <script src="app.js"></script>
