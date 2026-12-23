@@ -125,6 +125,28 @@ window.SITE = {
         },
         tags: { en: ["59 items", "4 boxes", "WhatsApp order"], ar: ["٥٩ صنف", "٤ بوكسات", "طلب واتساب"] },
         link: "https://tarek-hossam-telecom.github.io/za-burger/"
+      },
+      {
+        id: "amessa", n: "07", img: "shot-amessa.png",
+        name: { en: "Am Essa", ar: "عم عيسى" },
+        meta: { en: "Menu site · charcoal grill", ar: "موقع منيو · مشويات على الفحم" },
+        blurb: {
+          en: "A charcoal-grill restaurant with two branches. 80 dishes across 12 sections, rebuilt for a phone: weights and portions on the grill platters, prices kept as they are on the printed menu, and an order that arrives in WhatsApp already written.",
+          ar: "مطعم مشويات على الفحم بفرعين. ٨٠ صنف في ١٢ قسم، اتعملوا من جديد للموبايل: الأوزان والتقطيع على أطباق المشويات، والأسعار زي المنيو المطبوع، وأوردر بيوصل واتساب مكتوب جاهز."
+        },
+        tags: { en: ["80 dishes", "12 sections", "2 branches", "Arabic"], ar: ["٨٠ صنف", "١٢ قسم", "فرعين", "عربي"] },
+        link: "https://tarek-hossam-telecom.github.io/am-essa/"
+      },
+      {
+        id: "marroosh", n: "08", img: "shot-marroosh.png",
+        name: { en: "Marroosh", ar: "مروش" },
+        meta: { en: "Café menu · live", ar: "منيو كافيه · لايف" },
+        blurb: {
+          en: "A café in the first residential district of Borg El Arab. 61 items across 6 sections — coffee, milkshakes, frappé, iced coffee and desserts — on a black and silver menu built to be read one-handed.",
+          ar: "كافيه في الحي السكني الأول ببرج العرب. ٦١ صنف في ٦ أقسام — قهوة وميلك شيك وفرابيه وآيس كوفي وحلويات — على منيو أسود وسيلفر بيتقري بإيد واحدة."
+        },
+        tags: { en: ["61 items", "6 sections", "Café", "Arabic"], ar: ["٦١ صنف", "٦ أقسام", "كافيه", "عربي"] },
+        link: "https://tarek-hossam-telecom.github.io/marroosh/"
       }
     ]
   },
@@ -158,7 +180,7 @@ window.SITE = {
   numbers: {
     eyebrow: { en: "By the numbers", ar: "بالأرقام" },
     items: [
-      { n: "07", cap: { en: "Sites built and live right now", ar: "موقع اتعمل ونزل وشغّال دلوقتي" } },
+      { n: "08", cap: { en: "Sites built and live right now", ar: "موقع اتعمل ونزل وشغّال دلوقتي" } },
       { n: "01", cap: { en: "Paying client — Market Online, built and delivered in six hours", ar: "عميل دفع — ماركت أونلاين، اتعمل واتسلّم في ٦ ساعات" } },
       { n: "80", cap: { en: "Dishes on the Am Essa menu — the biggest one I have built", ar: "صنف في منيو عم عيسى — أكبر منيو عملته" } }
     ]
