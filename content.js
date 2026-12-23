@@ -158,8 +158,8 @@ window.SITE = {
   numbers: {
     eyebrow: { en: "By the numbers", ar: "بالأرقام" },
     items: [
-      { n: "06", cap: { en: "Sites built and live today", ar: "موقع اتعمل ونزل وشغّال" } },
-      { n: "01", cap: { en: "Paying client — built and delivered in six hours", ar: "عميل دفع — اتعمل واتسلّم في ٦ ساعات" } },
+      { n: "07", cap: { en: "Sites built and live right now", ar: "موقع اتعمل ونزل وشغّال دلوقتي" } },
+      { n: "01", cap: { en: "Paying client — Market Online, built and delivered in six hours", ar: "عميل دفع — ماركت أونلاين، اتعمل واتسلّم في ٦ ساعات" } },
       { n: "80", cap: { en: "Dishes on the Am Essa menu — the biggest one I have built", ar: "صنف في منيو عم عيسى — أكبر منيو عملته" } }
     ]
   },
