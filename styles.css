@@ -14,6 +14,7 @@
   --line:rgba(237,231,218,.14);
   --line-soft:rgba(237,231,218,.07);
   --accent:#5AA2FF;
+  --gold:#d8a24a;   /* his signature colour, same gold as on every site he makes */
 
   --pad:clamp(18px,4.6vw,64px);
   --font-d:'Anton','IBM Plex Sans Arabic',Impact,sans-serif;
@@ -362,7 +363,7 @@ html[lang="ar"] .card__meta,html[lang="ar"] .rail-hint,html[lang="ar"] .sheet__m
 .foot{padding:clamp(30px,6vh,54px) var(--pad) clamp(34px,6vh,56px);border-top:1px solid var(--line-soft);
   display:flex;flex-direction:column;gap:14px}
 .foot__sig{font-size:11px;letter-spacing:.1em;color:var(--dim)}
-.foot__name{color:var(--accent);border-bottom:1px solid rgba(90,162,255,.35);padding-bottom:1px}
+.foot__name{color:var(--gold);border-bottom:1px solid rgba(216,162,74,.45);padding-bottom:1px}
 .foot__meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 
 /* ---- wider screens ---- */
