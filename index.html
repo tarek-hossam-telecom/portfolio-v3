@@ -193,5 +193,86 @@
 <script src="logos.js?v=3"></script>
 <script src="content.js?v=6"></script>
 <script src="app.js?v=3"></script>
+
+<style id="railx-css">
+.railx{position:relative}
+.railx__btn{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;
+  background:rgba(10,10,12,.92);border:1px solid rgba(237,231,218,.4);color:#EDE7DA;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .25s,border-color .25s,background .25s}
+.railx__btn[data-side="prev"]{inset-inline-start:4px}
+.railx__btn[data-side="next"]{inset-inline-end:4px}
+.railx__btn:hover{border-color:#EDE7DA;background:rgba(10,10,12,1)}
+.railx__btn:disabled{opacity:.26;cursor:default}
+.railx__btn svg{display:block}
+.railx__fade{position:absolute;top:0;bottom:0;width:88px;pointer-events:none;z-index:6;opacity:0;transition:opacity .3s}
+.railx__fade--prev{inset-inline-start:0;background:linear-gradient(to right,var(--railx-fade,#0A0A0B),transparent)}
+.railx__fade--next{inset-inline-end:0;background:linear-gradient(to left,var(--railx-fade,#0A0A0B),transparent)}
+html[dir="rtl"] .railx__fade--prev{background:linear-gradient(to left,var(--railx-fade,#0A0A0B),transparent)}
+html[dir="rtl"] .railx__fade--next{background:linear-gradient(to right,var(--railx-fade,#0A0A0B),transparent)}
+.railx:not(.is-start) .railx__fade--prev{opacity:1}
+.railx:not(.is-end) .railx__fade--next{opacity:1}
+.railx--light .railx__btn{background:#fffefa;border-color:rgba(24,54,52,.3);color:#183634}
+.railx--light .railx__btn:hover{border-color:#183634}
+@media (max-width:699px){.railx__btn{display:none}.railx__fade{width:44px}}
+</style>
+<script>
+(function(){
+  function chevron(dir){return dir<0
+    ? '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+  window.railx=function(sel,o){
+    o=o||{};
+    var rail=document.querySelector(sel); if(!rail) return;
+    var wrap=document.createElement('div');
+    wrap.className='railx'+(o.light?' railx--light':'');
+    wrap.style.setProperty('--railx-fade',o.fade||'#0A0A0B');
+    rail.parentNode.insertBefore(wrap,rail); wrap.appendChild(rail);
+    var rtl=(getComputedStyle(rail).direction==='rtl');
+    var step=function(){return Math.max(260,Math.round(rail.clientWidth*0.78));};
+    [['prev',-1],['next',1]].forEach(function(pair){
+      var side=pair[0], logical=pair[1];
+      var b=document.createElement('button');
+      b.type='button'; b.className='railx__btn'; b.setAttribute('data-side',side);
+      b.setAttribute('aria-label', side==='prev'?(o.prev||'Previous'):(o.next||'Next'));
+      b.innerHTML=chevron(rtl? -logical : logical);
+      b.addEventListener('click',function(){
+        var delta=(rtl? -logical : logical)*step();
+        rail.scrollBy({left:delta,behavior:'smooth'});
+      });
+      wrap.appendChild(b);
+    });
+    var fp=document.createElement('span'), fn=document.createElement('span');
+    fp.className='railx__fade railx__fade--prev'; fn.className='railx__fade railx__fade--next';
+    wrap.appendChild(fp); wrap.appendChild(fn);
+    function upd(){
+      var max=rail.scrollWidth-rail.clientWidth-2;
+      var x=Math.abs(rail.scrollLeft);
+      var atStart=x<4, atEnd=x>=max;
+      wrap.classList.toggle('is-start',atStart);
+      wrap.classList.toggle('is-end',atEnd);
+      var bp=wrap.querySelector('[data-side="prev"]'), bn=wrap.querySelector('[data-side="next"]');
+      var pOff = rtl? atEnd : atStart, nOff = rtl? atStart : atEnd;
+      if(bp) bp.disabled=pOff; if(bn) bn.disabled=nOff;
+    }
+    rail.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    setTimeout(upd,120); setTimeout(upd,700); upd();
+  };
+})();
+</script>
+
+<style id="pv3-rail-fix">
+.rail{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.rail .card{scroll-snap-align:start}
+.rail-hint{font-size:11px;letter-spacing:.16em;opacity:1;color:var(--cream-2,#EDE7DA)}
+.rail-hint::before{content:"\2190\2192  ";opacity:.55}
+</style>
+<script>
+window.addEventListener('load',function(){
+  railx('.rail',{fade:'#0A0A0B',prev:'Previous projects',next:'More projects'});
+});
+</script>
+
 </body>
 </html>
+
