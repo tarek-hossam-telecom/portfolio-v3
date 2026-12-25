@@ -236,8 +236,12 @@ html[dir="rtl"] .railx__fade--next{background:linear-gradient(to right,var(--rai
       b.setAttribute('aria-label', side==='prev'?(o.prev||'Previous'):(o.next||'Next'));
       b.innerHTML=chevron(rtl? -logical : logical);
       b.addEventListener('click',function(){
-        var delta=(rtl? -logical : logical)*step();
-        rail.scrollBy({left:delta,behavior:'smooth'});
+        var max=rail.scrollWidth-rail.clientWidth;
+        var target=rail.scrollLeft + (rtl? -logical : logical)*step();
+        target=Math.max(rtl? -max : 0, Math.min(rtl? 0 : max, target));
+        var start=rail.scrollLeft;
+        try{ rail.scrollTo({left:target,behavior:'smooth'}); }catch(e){}
+        setTimeout(function(){ if(Math.abs(rail.scrollLeft-start)<2){ rail.scrollLeft=target; } },280);
       });
       wrap.appendChild(b);
     });
